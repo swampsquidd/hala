@@ -1,0 +1,2 @@
+# Your own blocked domains, one per line. Remove the "#" to turn a rule on.
+# 0.0.0.0 example.invalid

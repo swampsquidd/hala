@@ -1,0 +1,341 @@
+{
+    "workload":  "about-blank-idle",
+    "validity":  "VALID",
+    "invalidReason":  null,
+    "startedUtc":  "2026-12-23T04:07:51.3977728Z",
+    "powershell":  "5.1.26100.10248",
+    "binary":  "HalaBrowser/dist/HalaBrowser/engine/HalaEngine.exe",
+    "binarySha256":  "E7A85C21E77469EF12D23F2FE2F19C112DE6878B6D2134E21A7B9685EE61D482",
+    "commandLine":  "HalaBrowser/dist/HalaBrowser/engine/HalaEngine.exe --config-dir=\u003cISOLATED_PROFILE\u003e --window-size=1280x720 about:blank",
+    "state":  "fresh empty profile; OS file cache warm (dist/ is hashed before launch)",
+    "distIntegrity":  "PASS",
+    "isolatedDirRemoved":  true,
+    "filesWrittenToIsolatedDir":  [
+                                      {
+                                          "path":  "temp\\.tmp0PnlJF\\client-storage-v1\\reg.sqlite",
+                                          "bytes":  69632
+                                      }
+                                  ],
+    "engineStderrTail":  [
+
+                         ],
+    "url":  "about:blank",
+    "windowSizeRequested":  "1280x720",
+    "window":  {
+                   "settleSeconds":  15,
+                   "steadySamples":  15,
+                   "settleSamples":  15,
+                   "requestedIntervalMs":  1000,
+                   "peakScope":  "all samples from launch"
+               },
+    "treeMedian":  {
+                       "pWS":  84328448,
+                       "commit":  131784704,
+                       "gpuTotalCommitted":  43892736,
+                       "threads":  65
+                   },
+    "treePeak":  {
+                     "pWS":  88662016,
+                     "commit":  141926400,
+                     "gpuTotalCommitted":  43892736,
+                     "threads":  65
+                 },
+    "osPeakCommitRootBytes":  142004224,
+    "scores":  [
+                   {
+                       "target":  "Decimal 2 MB",
+                       "metric":  "pWS",
+                       "limitBytes":  2000000,
+                       "median":  {
+                                      "bytes":  84328448,
+                                      "mib":  80.4219,
+                                      "deltaBytes":  82328448,
+                                      "status":  "FAIL"
+                                  },
+                       "peak":  {
+                                    "bytes":  88662016,
+                                    "mib":  84.5547,
+                                    "deltaBytes":  86662016,
+                                    "status":  "FAIL"
+                                }
+                   },
+                   {
+                       "target":  "Binary 2 MiB",
+                       "metric":  "pWS",
+                       "limitBytes":  2097152,
+                       "median":  {
+                                      "bytes":  84328448,
+                                      "mib":  80.4219,
+                                      "deltaBytes":  82231296,
+                                      "status":  "FAIL"
+                                  },
+                       "peak":  {
+                                    "bytes":  88662016,
+                                    "mib":  84.5547,
+                                    "deltaBytes":  86564864,
+                                    "status":  "FAIL"
+                                }
+                   },
+                   {
+                       "target":  "Astra 100x pWS",
+                       "metric":  "pWS",
+                       "limitBytes":  3064217,
+                       "median":  {
+                                      "bytes":  84328448,
+                                      "mib":  80.4219,
+                                      "deltaBytes":  81264231,
+                                      "status":  "FAIL"
+                                  },
+                       "peak":  {
+                                    "bytes":  88662016,
+                                    "mib":  84.5547,
+                                    "deltaBytes":  85597799,
+                                    "status":  "FAIL"
+                                }
+                   },
+                   {
+                       "target":  "Astra 100x commit",
+                       "metric":  "commit",
+                       "limitBytes":  4267868,
+                       "median":  {
+                                      "bytes":  131784704,
+                                      "mib":  125.6797,
+                                      "deltaBytes":  127516836,
+                                      "status":  "FAIL"
+                                  },
+                       "peak":  {
+                                    "bytes":  141926400,
+                                    "mib":  135.3516,
+                                    "deltaBytes":  137658532,
+                                    "status":  "FAIL"
+                                }
+                   }
+               ],
+    "finalProcesses":  [
+                           {
+                               "utc":  "2026-12-23T04:08:20.8082041Z",
+                               "phase":  "steady",
+                               "sample":  30,
+                               "scope":  "process",
+                               "pid":  2484,
+                               "parentPid":  15196,
+                               "name":  "HalaEngine.exe",
+                               "pWS":  84328448,
+                               "commit":  131784704,
+                               "gpuTotalCommitted":  43892736,
+                               "gpuInstances":  1,
+                               "threads":  65,
+                               "error":  ""
+                           }
+                       ],
+    "attribution":  {
+                        "method":  "VirtualQueryEx + QueryWorkingSetEx after the last sample; guardedPrivate is mostly thread stacks",
+                        "privateResidentBytes":  {
+                                                     "image":  3530752,
+                                                     "mapped":  0,
+                                                     "guardedPrivate":  1007616,
+                                                     "otherPrivate":  79728640,
+                                                     "total":  84267008
+                                                 },
+                        "privateCommittedBytes":  {
+                                                      "guardedPrivate":  2322432,
+                                                      "otherPrivate":  115118080
+                                                  },
+                        "largestOtherPrivate":  [
+                                                    {
+                                                        "Resident":  19705856,
+                                                        "Committed":  19705856
+                                                    },
+                                                    {
+                                                        "Resident":  13459456,
+                                                        "Committed":  13459456
+                                                    },
+                                                    {
+                                                        "Resident":  10919936,
+                                                        "Committed":  20488192
+                                                    },
+                                                    {
+                                                        "Resident":  10100736,
+                                                        "Committed":  12623872
+                                                    },
+                                                    {
+                                                        "Resident":  7618560,
+                                                        "Committed":  8384512
+                                                    },
+                                                    {
+                                                        "Resident":  5865472,
+                                                        "Committed":  23396352
+                                                    },
+                                                    {
+                                                        "Resident":  4177920,
+                                                        "Committed":  4190208
+                                                    },
+                                                    {
+                                                        "Resident":  2101248,
+                                                        "Committed":  2101248
+                                                    },
+                                                    {
+                                                        "Resident":  2080768,
+                                                        "Committed":  2093056
+                                                    },
+                                                    {
+                                                        "Resident":  1044480,
+                                                        "Committed":  1044480
+                                                    }
+                                                ],
+                        "topModules":  [
+                                           {
+                                               "module":  "HalaEngine.exe",
+                                               "privateResidentBytes":  237568,
+                                               "mappedBytes":  112590848
+                                           },
+                                           {
+                                               "module":  "opengl32.dll",
+                                               "privateResidentBytes":  122880,
+                                               "mappedBytes":  1101824
+                                           },
+                                           {
+                                               "module":  "d3d10warp.dll",
+                                               "privateResidentBytes":  110592,
+                                               "mappedBytes":  5971968
+                                           },
+                                           {
+                                               "module":  "d3dcompiler_47.dll",
+                                               "privateResidentBytes":  81920,
+                                               "mappedBytes":  4718592
+                                           },
+                                           {
+                                               "module":  "shell32.dll",
+                                               "privateResidentBytes":  77824,
+                                               "mappedBytes":  8179712
+                                           },
+                                           {
+                                               "module":  "dbghelp.dll",
+                                               "privateResidentBytes":  77824,
+                                               "mappedBytes":  2412544
+                                           },
+                                           {
+                                               "module":  "windows.storage.dll",
+                                               "privateResidentBytes":  69632,
+                                               "mappedBytes":  9195520
+                                           },
+                                           {
+                                               "module":  "uiautomationcore.dll",
+                                               "privateResidentBytes":  53248,
+                                               "mappedBytes":  4329472
+                                           },
+                                           {
+                                               "module":  "ntdll.dll",
+                                               "privateResidentBytes":  53248,
+                                               "mappedBytes":  2543616
+                                           },
+                                           {
+                                               "module":  "dwrite.dll",
+                                               "privateResidentBytes":  49152,
+                                               "mappedBytes":  2543616
+                                           },
+                                           {
+                                               "module":  "explorerframe.dll",
+                                               "privateResidentBytes":  49152,
+                                               "mappedBytes":  3407872
+                                           },
+                                           {
+                                               "module":  "KERNELBASE.dll",
+                                               "privateResidentBytes":  49152,
+                                               "mappedBytes":  4227072
+                                           }
+                                       ],
+                        "loadedModules":  171,
+                        "bundledModules":  [
+                                               "avcodec-59.dll",
+                                               "avfilter-8.dll",
+                                               "avformat-59.dll",
+                                               "avutil-57.dll",
+                                               "bz2.dll",
+                                               "ffi-7.dll",
+                                               "gio-2.0-0.dll",
+                                               "glib-2.0-0.dll",
+                                               "gmodule-2.0-0.dll",
+                                               "gobject-2.0-0.dll",
+                                               "graphene-1.0-0.dll",
+                                               "gstapp.dll",
+                                               "gstapp-1.0-0.dll",
+                                               "gstaudio-1.0-0.dll",
+                                               "gstaudiobuffersplit.dll",
+                                               "gstaudioconvert.dll",
+                                               "gstaudiofx.dll",
+                                               "gstaudioparsers.dll",
+                                               "gstaudioresample.dll",
+                                               "gstautodetect.dll",
+                                               "gstbase-1.0-0.dll",
+                                               "gstcodecparsers-1.0-0.dll",
+                                               "gstcontroller-1.0-0.dll",
+                                               "gstcoreelements.dll",
+                                               "gstdeinterlace.dll",
+                                               "gstdtls.dll",
+                                               "gstfft-1.0-0.dll",
+                                               "gstgio.dll",
+                                               "gstgl-1.0-0.dll",
+                                               "gstid3demux.dll",
+                                               "gstid3tag.dll",
+                                               "gstinterleave.dll",
+                                               "gstisomp4.dll",
+                                               "gstlibav.dll",
+                                               "gstmatroska.dll",
+                                               "gstnet-1.0-0.dll",
+                                               "gstnice.dll",
+                                               "gstogg.dll",
+                                               "gstopengl.dll",
+                                               "gstopus.dll",
+                                               "gstpbutils-1.0-0.dll",
+                                               "gstplay-1.0-0.dll",
+                                               "gstplayback.dll",
+                                               "gstproxy.dll",
+                                               "gstreamer-1.0-0.dll",
+                                               "gstriff-1.0-0.dll",
+                                               "gstrtp.dll",
+                                               "gstrtp-1.0-0.dll",
+                                               "gstrtpmanager.dll",
+                                               "gstsctp-1.0-0.dll",
+                                               "gstsdp-1.0-0.dll",
+                                               "gsttag-1.0-0.dll",
+                                               "gsttheora.dll",
+                                               "gsttypefindfunctions.dll",
+                                               "gstvideo-1.0-0.dll",
+                                               "gstvideoconvertscale.dll",
+                                               "gstvideofilter.dll",
+                                               "gstvideoparsersbad.dll",
+                                               "gstvolume.dll",
+                                               "gstvorbis.dll",
+                                               "gstvpx.dll",
+                                               "gstwasapi.dll",
+                                               "gstwavparse.dll",
+                                               "gstwebrtc.dll",
+                                               "gstwebrtc-1.0-0.dll",
+                                               "gstwebrtcnice-1.0-0.dll",
+                                               "HalaEngine.exe",
+                                               "intl-8.dll",
+                                               "libcrypto-1_1-x64.dll",
+                                               "libEGL.dll",
+                                               "libGLESv2.dll",
+                                               "libjpeg-8.dll",
+                                               "libogg-0.dll",
+                                               "libpng16-16.dll",
+                                               "libssl-1_1-x64.dll",
+                                               "libvorbis-0.dll",
+                                               "libvorbisenc-2.dll",
+                                               "libwinpthread-1.dll",
+                                               "MSVCP140.dll",
+                                               "nice-10.dll",
+                                               "opus-0.dll",
+                                               "orc-0.4-0.dll",
+                                               "pcre2-8-0.dll",
+                                               "swresample-4.dll",
+                                               "theoradec-1.dll",
+                                               "theoraenc-1.dll",
+                                               "VCRUNTIME140.dll",
+                                               "z-1.dll"
+                                           ],
+                        "engineInternals":  "UNOBSERVABLE_ON_STOCK_BINARY (JS heap, DOM, WebRender)"
+                    }
+}

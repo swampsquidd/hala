@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="120" y1="80" x2="910" y2="960" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0FB5F5"/>
+      <stop offset="0.42" stop-color="#3D6BFF"/>
+      <stop offset="0.76" stop-color="#6D47F5"/>
+      <stop offset="1" stop-color="#9B3DFF"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(250 180) rotate(48) scale(620)">
+      <stop offset="0" stop-color="#9CF3FF" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#9CF3FF" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#9CF3FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="violet" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(850 880) rotate(-140) scale(560)">
+      <stop offset="0" stop-color="#E26BFF" stop-opacity="0.55"/>
+      <stop offset="0.6" stop-color="#E26BFF" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#E26BFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="letter" x1="330" y1="270" x2="700" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#EAF2FF"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="160" y1="120" x2="860" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.26"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+
+  <!-- Tile -->
+  <rect x="56" y="56" width="912" height="912" rx="226" fill="url(#bg)"/>
+  <rect x="56" y="56" width="912" height="912" rx="226" fill="url(#glow)"/>
+  <rect x="56" y="56" width="912" height="912" rx="226" fill="url(#violet)"/>
+
+  <!-- Orbit ring -->
+  <circle cx="512" cy="512" r="372" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="20"/>
+  <path d="M 742 228 A 372 372 0 0 1 865 422" fill="none" stroke="#FFFFFF" stroke-opacity="0.78" stroke-width="24" stroke-linecap="round"/>
+  <circle cx="742" cy="228" r="27" fill="#FFFFFF"/>
+  <circle cx="742" cy="228" r="44" fill="#FFFFFF" opacity="0.3" filter="url(#soft)"/>
+
+  <!-- H monogram with subtle shadow -->
+  <g opacity="0.22" filter="url(#soft)" transform="translate(0 16)">
+    <rect x="318" y="282" width="118" height="460" rx="59" fill="#0B175A"/>
+    <rect x="588" y="282" width="118" height="460" rx="59" fill="#0B175A"/>
+    <rect x="388" y="458" width="248" height="106" rx="53" fill="#0B175A"/>
+  </g>
+  <g fill="url(#letter)">
+    <rect x="318" y="282" width="118" height="460" rx="59"/>
+    <rect x="588" y="282" width="118" height="460" rx="59"/>
+    <rect x="388" y="458" width="248" height="106" rx="53"/>
+  </g>
+
+  <!-- Rim highlight -->
+  <rect x="64" y="64" width="896" height="896" rx="218" fill="none" stroke="url(#rim)" stroke-width="12"/>
+</svg>

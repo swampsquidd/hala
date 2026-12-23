@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Tab — Hala Browser</title>
+    <link rel="icon" type="image/png" href="resource:///hala-32.png" />
+    <link rel="stylesheet" href="resource:///newtab.css" />
+  </head>
+  <body>
+    <div class="glow glow-one" aria-hidden="true"></div>
+    <div class="glow glow-two" aria-hidden="true"></div>
+
+    <main class="stage">
+      <header class="hero">
+        <img class="brand" src="resource:///hala-logo.png" alt="Hala Browser" draggable="false" />
+        <h1>Hala Browser</h1>
+        <p class="tagline">A clean, independent window to the web — powered by the <strong>Servo</strong> engine.</p>
+      </header>
+
+      <form class="search" action="https://html.duckduckgo.com/html/" method="get">
+        <img class="search-icon search-icon-light" src="resource:///search-icon.png" alt="" draggable="false" />
+        <img class="search-icon search-icon-dark" src="resource:///search-icon-light.png" alt="" draggable="false" />
+        <input
+          class="search-input"
+          type="text"
+          name="q"
+          placeholder="Search the web"
+          autofocus
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Search the web"
+        />
+        <button class="search-button" type="submit">Search</button>
+      </form>
+
+      <nav class="tiles" aria-label="Quick links">
+        <a class="tile" href="https://www.google.com/">
+          <span class="badge badge-google">G</span>
+          <span class="label">Google</span>
+        </a>
+        <a class="tile" href="https://www.youtube.com/">
+          <span class="badge badge-youtube badge-sm">YT</span>
+          <span class="label">YouTube</span>
+        </a>
+        <a class="tile" href="https://en.wikipedia.org/">
+          <span class="badge badge-wikipedia">W</span>
+          <span class="label">Wikipedia</span>
+        </a>
+        <a class="tile" href="https://github.com/">
+          <span class="badge badge-github badge-sm">GH</span>
+          <span class="label">GitHub</span>
+        </a>
+        <a class="tile" href="https://www.reddit.com/">
+          <span class="badge badge-reddit">R</span>
+          <span class="label">Reddit</span>
+        </a>
+        <a class="tile" href="https://www.instagram.com/">
+          <span class="badge badge-instagram badge-sm">IG</span>
+          <span class="label">Instagram</span>
+        </a>
+        <a class="tile" href="https://mail.google.com/">
+          <span class="badge badge-gmail">M</span>
+          <span class="label">Gmail</span>
+        </a>
+        <a class="tile" href="https://www.google.com/maps">
+          <span class="badge badge-maps badge-sm">GM</span>
+          <span class="label">Maps</span>
+        </a>
+      </nav>
+    </main>
+
+    <footer class="foot">
+      <span>Hala Browser 1.0</span>
+      <span class="dot">·</span>
+      <span>Powered by Servo 0.9</span>
+      <span class="dot">·</span>
+      <a href="https://servo.org/">servo.org</a>
+    </footer>
+  </body>
+</html>

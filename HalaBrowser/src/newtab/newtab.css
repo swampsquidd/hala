@@ -1,0 +1,416 @@
+/* Hala Browser — new tab page
+ * Brand palette: cyan #0FB5F5 -> indigo #3D6BFF -> violet #9B3DFF
+ */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system,
+    "Helvetica Neue", Arial, sans-serif;
+  color: #10172a;
+  background-color: #f3f6ff;
+}
+
+/* Soft brand-coloured light blooms in the corners (no filters required). */
+.glow {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow-one {
+  width: 72vw;
+  height: 72vw;
+  max-width: 880px;
+  max-height: 880px;
+  top: -34vw;
+  left: -18vw;
+  background: radial-gradient(
+    circle,
+    rgba(15, 181, 245, 0.3) 0%,
+    rgba(15, 181, 245, 0) 68%
+  );
+}
+
+.glow-two {
+  width: 78vw;
+  height: 78vw;
+  max-width: 940px;
+  max-height: 940px;
+  bottom: -42vw;
+  right: -22vw;
+  background: radial-gradient(
+    circle,
+    rgba(123, 77, 255, 0.28) 0%,
+    rgba(123, 77, 255, 0) 68%
+  );
+}
+
+.stage {
+  position: relative;
+  z-index: 1;
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 860px;
+  padding: 28px 24px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.brand {
+  width: 92px;
+  height: 92px;
+  margin-bottom: 14px;
+  filter: drop-shadow(0 14px 22px rgba(61, 107, 255, 0.28));
+}
+
+h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+  color: #0d1630;
+}
+
+.tagline {
+  margin: 10px 0 0;
+  max-width: 580px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #58627a;
+}
+
+.tagline strong {
+  color: #2c4bd8;
+  font-weight: 600;
+}
+
+/* ---------- Search bar ---------- */
+
+.search {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  margin: 30px 0 0;
+}
+
+.search-icon {
+  position: absolute;
+  left: 20px;
+  top: 17px;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+
+.search-icon-dark {
+  display: none;
+}
+
+.search-input {
+  width: 100%;
+  height: 58px;
+  margin: 0;
+  padding: 0 126px 0 54px;
+  border: 1px solid #dbe2f3;
+  border-radius: 29px;
+  background-color: #ffffff;
+  color: #0d1630;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 58px;
+  outline: none;
+  box-shadow: 0 14px 34px rgba(23, 43, 99, 0.1), 0 2px 6px rgba(23, 43, 99, 0.05);
+}
+
+.search-input:focus {
+  border-color: #4c7dff;
+  box-shadow: 0 0 0 4px rgba(76, 125, 255, 0.16), 0 14px 34px rgba(23, 43, 99, 0.12);
+}
+
+.search-button {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  height: 44px;
+  margin: 0;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #1fa2ff 0%, #3d6bff 52%, #7b4dff 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(61, 107, 255, 0.32);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(61, 107, 255, 0.42);
+}
+
+.search-button:active {
+  transform: translateY(0);
+}
+
+/* ---------- Quick links ---------- */
+
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 700px;
+  margin: 26px -7px 0;
+}
+
+.tile {
+  width: 146px;
+  margin: 7px;
+  padding: 14px 8px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid rgba(213, 222, 243, 0.9);
+  border-radius: 18px;
+  background-color: rgba(255, 255, 255, 0.72);
+  color: #1a2440;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.tile:hover {
+  transform: translateY(-2px);
+  border-color: rgba(76, 125, 255, 0.45);
+  background-color: #ffffff;
+  box-shadow: 0 12px 26px rgba(30, 56, 130, 0.13);
+}
+
+.badge {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  line-height: 1;
+  box-shadow: 0 6px 14px rgba(20, 35, 90, 0.18);
+}
+
+.badge-sm {
+  font-size: 14px;
+}
+
+.label {
+  margin-top: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.badge-google {
+  background: linear-gradient(135deg, #5b9bff, #2463eb);
+}
+
+.badge-youtube {
+  background: linear-gradient(135deg, #ff6a5c, #e11d2e);
+}
+
+.badge-wikipedia {
+  background: linear-gradient(135deg, #8a94a6, #3b4351);
+}
+
+.badge-github {
+  background: linear-gradient(135deg, #5f6b7a, #161b22);
+}
+
+.badge-reddit {
+  background: linear-gradient(135deg, #ff8a4c, #f0441c);
+}
+
+.badge-instagram {
+  background: linear-gradient(135deg, #f9a03f 0%, #dd2a7b 55%, #8134af 100%);
+}
+
+.badge-gmail {
+  background: linear-gradient(135deg, #fb7185, #dc2626);
+}
+
+.badge-maps {
+  background: linear-gradient(135deg, #34d399, #059669);
+}
+
+/* ---------- Footer ---------- */
+
+.foot {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  padding: 18px 16px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  font-size: 12.5px;
+  color: #7b859c;
+  text-align: center;
+}
+
+.foot .dot {
+  margin: 0 8px;
+  opacity: 0.6;
+}
+
+.foot a {
+  margin-left: 6px;
+  color: #3f63e8;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.foot a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Dark theme ---------- */
+
+@media (prefers-color-scheme: dark) {
+  body {
+    color: #eef2ff;
+    background-color: #080c1c;
+  }
+
+  .glow-one {
+    background: radial-gradient(
+      circle,
+      rgba(31, 162, 255, 0.3) 0%,
+      rgba(31, 162, 255, 0) 68%
+    );
+  }
+
+  .glow-two {
+    background: radial-gradient(
+      circle,
+      rgba(155, 61, 255, 0.34) 0%,
+      rgba(155, 61, 255, 0) 68%
+    );
+  }
+
+  .brand {
+    filter: drop-shadow(0 16px 26px rgba(4, 8, 30, 0.65));
+  }
+
+  h1 {
+    color: #ffffff;
+  }
+
+  .tagline {
+    color: #a3aecb;
+  }
+
+  .tagline strong {
+    color: #9db4ff;
+  }
+
+  .search-icon-light {
+    display: none;
+  }
+
+  .search-icon-dark {
+    display: block;
+  }
+
+  .search-input {
+    background-color: #111831;
+    border-color: #26325c;
+    color: #f3f6ff;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .search-input:focus {
+    border-color: #6c8cff;
+    box-shadow: 0 0 0 4px rgba(108, 140, 255, 0.2), 0 18px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  .tile {
+    background-color: rgba(17, 25, 54, 0.72);
+    border-color: rgba(46, 60, 108, 0.75);
+    color: #e6ecff;
+  }
+
+  .tile:hover {
+    background-color: #151f42;
+    border-color: rgba(108, 140, 255, 0.6);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  .foot {
+    color: #7c88a8;
+  }
+
+  .foot a {
+    color: #8ea6ff;
+  }
+}
+
+/* ---------- Compact windows ---------- */
+
+@media (max-height: 700px) {
+  .stage {
+    justify-content: flex-start;
+    padding-top: 22px;
+  }
+
+  .brand {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 10px;
+  }
+
+  .search {
+    margin-top: 22px;
+  }
+
+  .tiles {
+    margin-top: 18px;
+  }
+}

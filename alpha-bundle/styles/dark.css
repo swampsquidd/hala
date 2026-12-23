@@ -1,0 +1,7 @@
+/* Opt-in (darkMode). Sets dark defaults only; a site's own colours still win.
+   Sites that set just a text or just a background colour can end up with poor contrast. */
+:root {
+  color-scheme: dark;
+  background-color: #121212;
+  color: #e6e6e6;
+}

@@ -1,0 +1,60 @@
+HALA BROWSER - THIRD-PARTY NOTICES AND CREDITS
+==============================================
+
+Hala Browser is an independent, unofficial front-end built on top of the
+open-source Servo browser engine. It is not affiliated with, sponsored by,
+or endorsed by the Servo Project, Mozilla, Google, or any website linked
+from the New Tab page.
+
+SERVO
+-----
+Hala Browser is powered by Servo, an experimental web browser engine
+written in Rust.
+
+  Project   : https://servo.org/  -  https://github.com/servo/servo
+  Version   : Servo 0.9.0 (official Windows x86_64 build, revision e6a7c8e27)
+  Licence   : Mozilla Public License 2.0 (see LICENSE-MPL-2.0.txt)
+  Copyright : (c) The Servo Project Developers
+
+The engine binary (engine\HalaEngine.exe) is the official Servo "servoshell"
+program with branding-level changes only:
+
+  * executable renamed from servoshell.exe to HalaEngine.exe
+  * embedded Windows application icon and version strings replaced
+  * embedded 64x64 window icon replaced (same byte length, in place)
+  * bundled resource files (New Tab page, icons) replaced
+
+The engine's program code is unmodified. Corresponding source code for
+Servo 0.9.0 is available from https://github.com/servo/servo (tag v0.9.0).
+
+The engine\ folder also contains the runtime libraries from Servo's
+official Windows release, including (among others):
+
+  * GStreamer and its plugins (LGPL-2.1) - multimedia playback
+  * FFmpeg (LGPL / GPL components, as shipped by Servo) - media codecs
+  * ANGLE, EGL, GLES (BSD-style) - graphics translation
+  * OpenSSL (Apache-2.0) - TLS cryptography
+  * SpiderMonkey / mozjs (MPL-2.0) - JavaScript engine
+  * Rust standard library and crates used by Servo (MIT / Apache-2.0 / MPL-2.0)
+
+Full licence texts for these components are included in the Servo runtime
+and can be browsed from the engine's built-in licence page: open
+"servo:license" in the address bar, or inspect engine\resources.
+
+HALA BROWSER BRANDING, LAUNCHER AND NEW TAB PAGE
+-----------------------------------------------
+The Hala Browser logo, icons, launcher (HalaBrowser.exe), New Tab page
+(newtab.html / newtab.css and its artwork) and documentation were created
+for this project in 2026.
+
+Quick-link tiles on the New Tab page link to public websites. All names,
+logos and trademarks mentioned on the New Tab page (Google, YouTube,
+Wikipedia, GitHub, Reddit, Instagram, Gmail, Google Maps, DuckDuckGo,
+Servo) belong to their respective owners and are used only to identify
+the destinations of the links.
+
+SEARCH
+------
+Web searches typed into the address bar or the New Tab page are performed
+by DuckDuckGo (https://duckduckgo.com). Hala Browser itself sends no
+telemetry, has no accounts, no advertising and no update service.

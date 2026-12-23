@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>New Tab</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; font: 16px/1.5 system-ui, "Segoe UI", sans-serif; background: #f7f7f8; color: #1c1c1f; }
+  main { max-width: 36rem; margin: 0 auto; padding: 18vh 1.25rem 2rem; }
+  h1 { margin: 0 0 1.25rem; font-size: 1.75rem; }
+  form { display: flex; gap: .5rem; }
+  input, button { font: inherit; padding: .65rem .9rem; border: 1px solid #85858f; border-radius: .5rem; }
+  input { flex: 1; min-width: 0; background: #fff; color: inherit; }
+  button { background: #2b4acb; border-color: #2b4acb; color: #fff; }
+  h2 { margin: 2rem 0 .5rem; font-size: 1rem; }
+  ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 0; padding: 0; list-style: none; }
+  a { color: #2b4acb; }
+  :focus-visible { outline: 3px solid #e0912f; outline-offset: 2px; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #17171a; color: #ececf0; }
+    input { background: #222227; }
+    a { color: #9db1ff; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>HalaBrowser</h1>
+  <form action="https://duckduckgo.com/" method="GET" role="search">
+    <input type="search" name="q" aria-label="Search DuckDuckGo" placeholder="Search DuckDuckGo" autocomplete="off" required autofocus>
+    <button type="submit">Search</button>
+  </form>
+  <h2 id="bookmarks">Bookmarks</h2>
+  <!-- Edit this list to change your bookmarks. -->
+  <ul aria-labelledby="bookmarks">
+    <li><a href="https://en.wikipedia.org/">Wikipedia</a></li>
+    <li><a href="https://news.ycombinator.com/">Hacker News</a></li>
+    <li><a href="https://github.com/">GitHub</a></li>
+    <li><a href="https://servo.org/">Servo</a></li>
+  </ul>
+</main>
+</body>
+</html>

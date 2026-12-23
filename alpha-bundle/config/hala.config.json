@@ -1,0 +1,19 @@
+{
+  "profile": "compat",
+  "ephemeral": null,
+  "experimentalFeatures": null,
+  "firefoxUA": null,
+  "userAgent": null,
+  "layoutThreads": null,
+  "zealousGc": null,
+  "adShield": true,
+  "hidePopups": true,
+  "darkMode": false,
+  "borderless": false,
+  "windowSize": null,
+  "proxyUri": "",
+  "proxyPrefKey": "",
+  "devtools": null,
+  "useUserscripts": false,
+  "startPage": "assets/newtab.html"
+}

@@ -1,0 +1,27 @@
+# Build output
+release/
+*.zip
+**/runtime/
+**/floor-proof/
+__pycache__/
+*.log
+
+# Downloaded or generated files inside the tracked bundle
+alpha-bundle/engine/
+alpha-bundle/shield/hosts.txt
+alpha-bundle/shield/*.tmp
+
+# Engine binaries: too large for GitHub (100 MiB per file), and build-info.json holds local paths
+/dist/
+/HalaBrowser/dist/
+
+# Local agent settings and secrets
+/.opencode/
+/opencode.json*
+.env*
+
+# Unrelated files that share this folder
+/app.js
+/index.html
+/styles.css
+/webos/

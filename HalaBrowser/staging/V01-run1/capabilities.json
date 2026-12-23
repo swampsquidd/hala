@@ -1,0 +1,40 @@
+{
+    "workload":  "capability-probe",
+    "validity":  "VALID",
+    "invalidReason":  null,
+    "startedUtc":  "2026-12-23T04:08:26.8526955Z",
+    "powershell":  "5.1.26100.10248",
+    "binary":  "HalaBrowser/dist/HalaBrowser/engine/HalaEngine.exe",
+    "binarySha256":  "E7A85C21E77469EF12D23F2FE2F19C112DE6878B6D2134E21A7B9685EE61D482",
+    "commandLine":  "HalaBrowser/dist/HalaBrowser/engine/HalaEngine.exe --config-dir=\u003cISOLATED_PROFILE\u003e --window-size=1280x720 http://127.0.0.1:65416/3cb17b2f28f04a81a5f2fbe17c517572",
+    "state":  "fresh empty profile; OS file cache warm (dist/ is hashed before launch)",
+    "distIntegrity":  "PASS",
+    "isolatedDirRemoved":  true,
+    "filesWrittenToIsolatedDir":  [
+                                      {
+                                          "path":  "temp\\.tmpXvrwoo\\client-storage-v1\\reg.sqlite",
+                                          "bytes":  69632
+                                      }
+                                  ],
+    "engineStderrTail":  [
+
+                         ],
+    "capabilities":  {
+                         "mediaSourceType":  "undefined",
+                         "mseH264Aac":  false,
+                         "mseVp9Opus":  false,
+                         "canPlayH264Aac":  "probably",
+                         "canPlayVp9Opus":  "",
+                         "webgl2Available":  false,
+                         "webglAvailable":  true,
+                         "renderer":  "Mozilla/Servo",
+                         "vendor":  "Mozilla/Servo",
+                         "unmaskedRenderer":  "ANGLE (Microsoft, Microsoft Basic Render Driver Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.26100.10248)",
+                         "unmaskedVendor":  "Google Inc. (Microsoft)",
+                         "innerWidth":  1280,
+                         "innerHeight":  666,
+                         "devicePixelRatio":  1,
+                         "userAgent":  "Mozilla/5.0 (Windows NT 10.0; Win64; x86_64; rv:153.0) Servo/0.9.0 Firefox/153.0",
+                         "classification":  "SOFTWARE_RENDERER"
+                     }
+}

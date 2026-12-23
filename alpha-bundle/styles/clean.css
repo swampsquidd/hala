@@ -1,0 +1,15 @@
+/* Hides the banners of five common consent tools. It only hides them: no choice is sent to the site.
+   Exact ids and classes only, so ordinary page content is not affected. */
+#onetrust-consent-sdk,
+#onetrust-banner-sdk,
+#CybotCookiebotDialog,
+#CybotCookiebotDialogBodyUnderlay,
+#qc-cmp2-container,
+.qc-cmp2-container,
+#didomi-host,
+#truste-consent-track,
+#consent_blackbar,
+.truste_overlay,
+.truste_box_overlay {
+  display: none !important;
+}
