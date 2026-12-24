@@ -15,7 +15,7 @@ const REPO = resolve(ROOT, '..');
 const APP = 'HalaBrowser';
 const VERSION = '1.0.0';
 const ENGINE_VERSION = '0.9.0';
-const DOCS = ['README.txt', 'THIRD-PARTY-NOTICES.txt', 'LICENSE-MPL-2.0.txt'];
+const DOCS = ['README.txt', 'THIRD-PARTY-NOTICES.txt', 'LICENSE-MPL-2.0.txt', 'LICENSE-LGPL-2.1.txt'];
 const REQUIRED = [
   'servoshell.exe',
   'resources/servo_64.png',

@@ -30,8 +30,8 @@ Servo 0.9.0 is available from https://github.com/servo/servo (tag v0.9.0).
 The engine\ folder also contains the runtime libraries from Servo's
 official Windows release, including (among others):
 
-  * GStreamer and its plugins (LGPL-2.1) - multimedia playback
-  * FFmpeg (LGPL / GPL components, as shipped by Servo) - media codecs
+- GStreamer and its plugins (LGPL-2.1) - multimedia playback (see LICENSE-LGPL-2.1.txt)
+- FFmpeg (LGPL-2.1 or later, as shipped by Servo) - media codecs (see LICENSE-LGPL-2.1.txt)
   * ANGLE, EGL, GLES (BSD-style) - graphics translation
   * OpenSSL (Apache-2.0) - TLS cryptography
   * SpiderMonkey / mozjs (MPL-2.0) - JavaScript engine
