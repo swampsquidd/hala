@@ -145,4 +145,4 @@ node HalaBrowser/tools/build_dist.ts --help
 
 ## License
 
-`[CHOOSE LICENSE before public release]` for this project's own code and docs. Servo is MPL-2.0. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+`MPL-2.0` for this project's own code and docs. Servo is MPL-2.0. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

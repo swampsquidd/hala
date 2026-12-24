@@ -25,10 +25,10 @@ The engine folder also contains libraries under their own licenses, including GS
 - MIT License — Copyright © 2026 Steven Black
 - List: <https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts>
 
-The list is not stored in the repository. `shield\Fetch-Hosts.ps1` downloads it, and a zip contains it only if it was built with `-IncludeFetchedHosts`. It combines lists from other authors, and **those lists carry their own licenses**. Check them before you redistribute the file.
+The list is not stored in the repository. `hala fetch-hosts` downloads it, and a zip contains it only if it was built with `--include-fetched-hosts`. It combines lists from other authors, and **those lists carry their own licenses**. Check them before you redistribute the file.
 
 ## HalaBrowser wrapper code and documentation
 
-`[CHOOSE LICENSE before public release]`
+`MPL-2.0`
 
 No license has been chosen, so no permission to reuse this project's own scripts, styles or documents is given yet.
