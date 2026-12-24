@@ -4,7 +4,8 @@ HalaBrowser is **paused at `v0.1.0-alpha`**. This is where to pick it up.
 
 ## Check on stock Servo 0.9.0
 
-- [ ] Run `Prove-Floor.ps1 -RunMatrix` and fill the pending rows in [FLOOR_PROOF.md](FLOOR_PROOF.md)
+- [x] Run the full measurement matrix and fill in [FLOOR_PROOF.md](FLOOR_PROOF.md)
+- [x] Replace the C#, PowerShell, batch and Python code with Rust and TypeScript
 - [ ] Canva: test login and the editor (only the landing page has been seen to load)
 - [ ] Google Docs: test locally with the `compat` profile
 - [ ] Graphics: find out why the test PC (Intel UHD) used the software renderer (WARP) for WebGL
@@ -25,5 +26,6 @@ Only worth starting after the checks above. A fork needs a pinned upstream commi
 
 - [ ] Choose a license for the wrapper code and docs: `[CHOOSE LICENSE before public release]`
 - [ ] Complete the license review for the bundled media libraries ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md))
+- [ ] Add the license texts of the Rust libraries inside `hala.exe` and `HalaBrowser.exe` to the zip
 - [ ] Make the zip smaller, for example by removing debug data from the media DLLs
 - [ ] Sign the release, or publish its SHA-256

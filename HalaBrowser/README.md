@@ -12,16 +12,16 @@ built around the **Servo** browser engine. Everything the user needs is in
 
 | Path | What it is |
 | --- | --- |
-| `dist\HalaBrowser\HalaBrowser.exe` | The launcher you double-click (C# WinExe, x64, 83 KB) |
+| `dist\HalaBrowser\HalaBrowser.exe` | The launcher you double-click (Rust, x64, about 550 KB; the copy in the shipped 1.0 build is the older C# one) |
 | `dist\HalaBrowser\engine\HalaEngine.exe` | Official Servo 0.9.0 `servoshell.exe`, renamed and resource-patched (engine code unmodified) |
 | `dist\HalaBrowser\engine\*.dll`, `resources\` | Official Servo 0.9.0 Windows runtime, with Hala branding resources |
 | `dist\HalaBrowser\README.txt` | User manual + honest compatibility notes |
 | `dist\HalaBrowser\THIRD-PARTY-NOTICES.txt`, `LICENSE-MPL-2.0.txt` | Credits and Servo's MPL-2.0 licence |
 | `dist\HalaBrowser-1.0.0-win64.zip` | Portable ZIP of the folder above (extract anywhere, run `HalaBrowser.exe`) |
 | `dist\build-info.json` | Build timestamp, engine version line, SHA-256 hashes, distribution stats |
-| `src\` | Launcher source, manifest, New Tab page, documents |
+| `src\` | New Tab page and documents. The launcher source is in `..\crates\hala-browser` |
 | `branding\` | Logo master (`brand-mark.svg`), rendered PNGs, `hala.ico`, icons |
-| `tools\` | Build scripts (`build_dist.py`, `patch_engine.py`, `make_assets.py`, `preview_newtab.py`) |
+| `tools\` | Build scripts (`build_dist.ts`, `patch_engine.ts`, `make_assets.ts`, `preview_newtab.ts`) |
 
 A shortcut named **Hala Browser** was also placed on the Desktop
 (`%USERPROFILE%\Desktop\Hala Browser.lnk`, OneDrive-redirected on this machine)
@@ -38,14 +38,14 @@ SHA-256 of the downloaded archive:
 81EF2C3D2ABC9D6C74FAA9A43A37AAFB29D748B368466D2DD2E0B1394B0C5651
 ```
 
-`tools\build_dist.py --bundle <dir>` accepts an extracted copy of that archive.
+`tools\build_dist.ts --bundle <dir>` accepts an extracted copy of that archive.
 The original bundle is not kept in this repository; re-download it from
 servo.org/download if you need to rebuild.
 
 ## What the build does
 
-`python tools\build_dist.py` (Python 3.11+, Pillow, pefile; .NET Framework 4.x
-`csc.exe`; run on Windows):
+`node tools\build_dist.ts` (Node.js 22.18+ after `npm ci`, and Rust; run on Windows).
+It refuses to replace an earlier build unless you add `--force`:
 
 1. Copies the official Servo runtime to `dist\HalaBrowser\engine\` and renames
    `servoshell.exe` to `HalaEngine.exe`.
@@ -55,27 +55,26 @@ servo.org/download if you need to rebuild.
      byte-for-byte, for a 16-colour PNG of the Hala mark padded to 1144 bytes
      with a `tEXt` chunk;
    - the Win32 icon group and RT_ICON 1..7 are replaced with `branding\hala.ico`
-     (16, 24, 32, 48, 64, 128, 256 px) via `BeginUpdateResourceW`;
+     (16, 24, 32, 48, 64, 128, 256 px) with the `resedit` package;
    - the RT_VERSION resource is rebuilt (FileDescription/ProductName
      "Hala Browser", OriginalFilename `HalaEngine.exe`, FileVersion 0.9.0.0,
      ProductVersion "1.0.0 (Servo 0.9.0)", Servo MPL copyright note) and read
-     back through the Win32 version API to verify it.
+     back to verify it.
    No engine code or data sections are touched other than that embedded PNG.
 3. Replaces bundled branding resources: `servo.ico` -> Hala icon, `servo_64.png`,
    `servo_1024.png`, `servo.svg` -> Hala mark; replaces the stock new-tab page in
    `resources\resource_protocol\` with the Hala New Tab page (`newtab.html`,
    `newtab.css`, `hala-logo.png`, `hala-32.png`, `search-icon*.png`) and removes
    the two Servo new-tab SVG files that are no longer referenced.
-4. Compiles `src\Launcher.cs` with the C# 5 compiler that ships with Windows
-   (`.NET Framework 4.x`, x64, WinExe, Hala icon and manifest) into
-   `HalaBrowser.exe`.
+4. Builds `HalaBrowser.exe` from `..\crates\hala-browser` with Cargo, without this
+   computer's folder names in it.
 5. Converts the documents to UTF-8 with BOM + CRLF (so Notepad renders every
    character correctly) and copies them into the distribution.
 6. Verifies metadata: runs `HalaEngine.exe --version`, reads both executables'
-   version resources with Win32 and pefile, checks icon resources exist.
+   version resources, checks icon resources exist.
 7. Writes `dist\build-info.json` and, unless `--no-zip`, a portable ZIP.
 
-### Launcher behaviour (`src\Launcher.cs`)
+### Launcher behaviour in this folder layout
 
 - Starts `engine\HalaEngine.exe` with the working directory set to `engine\`.
 - Passes `--config-dir %LOCALAPPDATA%\HalaBrowser\Profile` (stable profile that
@@ -88,10 +87,10 @@ servo.org/download if you need to rebuild.
   `HalaBrowser.exe https://example.com`, `HalaBrowser.exe file.html` and engine
   flags such as `--enable-experimental-web-platform-features` or `--user-agent`
   work.
-- A background thread waits for the engine's first window; if Windows cascaded
+- Waits up to 25 seconds for the engine's first window; if Windows cascaded
   it partly off-screen or made it larger than the monitor's work area, it is
   centred/moved back inside the work area with `SetWindowPos`.
-- Waits for the engine and returns its exit code; shows a MessageBox if the
+- Then exits, so it uses no memory while you browse. Shows a message box if the
   engine is missing or cannot start.
 
 ### New Tab page (`src\newtab\`)
@@ -138,7 +137,7 @@ servo.org/download if you need to rebuild.
 
 ```powershell
 # from the HalaBrowser folder
-python tools\build_dist.py --bundle "C:\path\to\extracted\servo-nightly\servo"
+node tools\build_dist.ts --bundle "C:\path\to\extracted\servo-nightly\servo"
 ```
 
 `--no-zip` skips the archive. The Desktop shortcut is not created by the build

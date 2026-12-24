@@ -4,7 +4,9 @@ This sheet shows what stock Servo `0.9.0` really used on one Windows PC, and how
 
 These are observed results for the settings listed. They do not prove that no other setting or engine change could go lower.
 
-## Measured so far
+## Historical baseline: 23 December 2026
+
+Servo `0.9.0-e6a7c8e27`, measured with the earlier PowerShell scripts.
 
 | Workload | pWS | Commit | Threads | Result |
 |---|---:|---:|---:|---|
@@ -27,34 +29,40 @@ These are observed results for the settings listed. They do not prove that no ot
 
 Ratios are calculated from the rounded 79.14 MiB value.
 
-## Still to be measured
+## Newer run: 24 December 2026
 
-| Item | Result |
-|---|---|
-| Launch-to-window proxy (not true first paint) | [pending — run Prove-Floor.ps1] |
-| Idle CPU, system and single core | [pending — run Prove-Floor.ps1] |
-| `compat` profile on `about:blank` | [pending — run Prove-Floor.ps1] |
-| Local new-tab page | [pending — run Prove-Floor.ps1] |
-| Loaded modules and media DLLs | [pending — run Prove-Floor.ps1] |
-| Engine folder size by file type | [pending — run Prove-Floor.ps1] |
-| Zip size | [pending — run Package-Alpha.ps1] |
+Measured with `hala prove-floor --run-matrix` (15 s warmup, 5 s sampling) and the same engine, Servo `0.9.0-e6a7c8e27`. All four runs miss every memory target.
 
+| Run | pWS | Commit | GPU committed | Threads | Launch to window (proxy) | CPU, system | CPU, one core |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `baseline` | 78.14 MiB | 121.50 MiB | 38.05 MiB | 66 | 211 ms | 0.039% | 0.312% |
+| `lean` | 78.38 MiB | 122.07 MiB | 38.02 MiB | 64 | 63 ms | 0.195% | 1.562% |
+| `compat` | 78.91 MiB | 122.38 MiB | 38.02 MiB | 67 | 64 ms | 0.117% | 0.937% |
+| `local-newtab` | 93.13 MiB | 175.71 MiB | 80.35 MiB | 66 | 66 ms | 0.039% | 0.312% |
+
+- `lean` used no less memory than `baseline` here.
+- The launch time is when the window appears, not the first painted frame. The first start is slower than the ones after it.
+- Each run loaded 171 modules: 88 from the engine folder, 67 of them media libraries.
+- The engine folder holds 278.36 MiB: DLLs 168.28 MiB, `HalaEngine.exe` 107.31 MiB, other files 2.77 MiB.
+- The zip is about 100.8 MiB.
+
+The tool now reads the counters directly from Windows instead of through WMI. For the same process, both gave identical bytes for pWS, commit and GPU memory, and the same thread count.
 ## Run it yourself
 
-1. Use 64-bit Windows PowerShell 5.1. Close heavy programs and keep the PC plugged in.
+1. Use Windows 10 22H2 or newer. Close heavy programs and keep the PC plugged in.
 2. Get the engine: use the release zip, or place it as described in [README.md](README.md).
 3. Check the engine version. It should report Servo `0.9.0`: `.\engine\HalaEngine.exe --version`
 4. Preview the runs. Nothing starts:
 
    ```powershell
    # Cloned repo
-   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\Prove-Floor.ps1 -RunMatrix -DryRun
+   .\target\release\hala.exe prove-floor --run-matrix --dry-run
    # Unzipped release
-   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\Prove-Floor.ps1 -RunMatrix -DryRun
+   .\hala.exe prove-floor --run-matrix --dry-run
    ```
 
-5. Run the same command without `-DryRun`. Browser windows open one after another; leave them alone, and check that each page renders.
-6. Optional: add `-HeavyUrl "https://www.youtube.com/watch?v=<id>"`. Keep the quotes.
+5. Run the same command without `--dry-run`. Browser windows open one after another; leave them alone, and check that each page renders.
+6. Optional: add `--heavy-url "https://www.youtube.com/watch?v=<id>"`. Keep the quotes.
 7. Read `floor-proof.md` and `floor-proof.json` in `release\floor-proof\` (repo) or `floor-proof\` (zip).
 
 ## How it is scored
@@ -64,8 +72,8 @@ Ratios are calculated from the rounded 79.14 MiB value.
 - A run that crashes, shows no window, hangs or loses a counter is `ERROR`. It is never a `PASS`.
 - Module sizes are mapped address space, not private RAM.
 - Peaks cover the sampling window, not startup.
-- The script cannot tell whether a page rendered correctly. You have to look.
+- The tool cannot tell whether a page rendered correctly. You have to look.
 
 ## Dispute a number
 
-Open an issue with your `floor-proof.json`, your GPU model and driver version, and what you saw on screen. The script removes user-profile paths and the computer name, but read the file before you share it. A `-HeavyUrl` address is saved as you typed it.
+Open an issue with your `floor-proof.json`, your GPU model and driver version, and what you saw on screen. The tool removes user-profile paths and the computer name, but read the file before you share it. A `--heavy-url` address is saved as you typed it.

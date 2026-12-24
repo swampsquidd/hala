@@ -1,19 +1,27 @@
 # Build output
+target/
+node_modules/
 release/
+*.exe
+*.pdb
 *.zip
+*.log
+*.js.map
 **/runtime/
 **/floor-proof/
-__pycache__/
-*.log
+
+# The tools run as .ts files directly. Your own userscripts are .js files and stay visible.
+HalaBrowser/tools/*.js
 
 # Downloaded or generated files inside the tracked bundle
 alpha-bundle/engine/
+alpha-bundle/runtime/
 alpha-bundle/shield/hosts.txt
 alpha-bundle/shield/*.tmp
 
 # Engine binaries: too large for GitHub (100 MiB per file), and build-info.json holds local paths
 /dist/
-/HalaBrowser/dist/
+HalaBrowser/dist/
 
 # Local agent settings and secrets
 /.opencode/

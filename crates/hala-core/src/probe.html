@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>probe</title><script>
+(function () {
+  function gl(kind) {
+    try {
+      var c = document.createElement('canvas').getContext(kind);
+      if (!c) return null;
+      var x = c.getExtension('WEBGL_debug_renderer_info');
+      return { renderer: c.getParameter(c.RENDERER), vendor: c.getParameter(c.VENDOR),
+        unmaskedRenderer: x ? c.getParameter(x.UNMASKED_RENDERER_WEBGL) : null,
+        unmaskedVendor: x ? c.getParameter(x.UNMASKED_VENDOR_WEBGL) : null };
+    } catch (e) { return null; }
+  }
+  var h264 = 'video/mp4; codecs="avc1.42E01E, mp4a.40.2"', vp9 = 'video/webm; codecs="vp9, opus"';
+  var mse = typeof MediaSource, v = document.createElement('video');
+  function supported(t) { return mse === 'undefined' ? false : MediaSource.isTypeSupported(t); }
+  function canPlay(t) { return typeof v.canPlayType === 'function' ? v.canPlayType(t) : null; }
+  var one = gl('webgl'), two = gl('webgl2'), info = two || one || {};
+  var r = new XMLHttpRequest();
+  r.open('POST', location.pathname);
+  r.send(JSON.stringify({ mediaSourceType: mse, mseH264Aac: supported(h264), mseVp9Opus: supported(vp9),
+    canPlayH264Aac: canPlay(h264), canPlayVp9Opus: canPlay(vp9),
+    webgl2Available: !!two, webglAvailable: !!one, renderer: info.renderer, vendor: info.vendor,
+    unmaskedRenderer: info.unmaskedRenderer, unmaskedVendor: info.unmaskedVendor,
+    innerWidth: innerWidth, innerHeight: innerHeight, devicePixelRatio: devicePixelRatio, userAgent: navigator.userAgent }));
+})();
+</script>
