@@ -1,0 +1,42 @@
+[35m.gitignore[m[36m:[m[32m11[m[36m:[m**/[1;31mfloor-proof[m/
+[35mFLOOR_PROOF.md[m[36m:[m[32m25[m[36m:[m| [1;31mMoonshot[m 2 MB | 2,000,000 | ~41.49× | **FAIL** |
+[35mFLOOR_PROOF.md[m[36m:[m[32m26[m[36m:[m| [1;31mMoonshot[m 2 MiB | 2,097,152 | ~39.57× | **FAIL** |
+[35mFLOOR_PROOF.md[m[36m:[m[32m34[m[36m:[mMeasured with `hala [1;31mprove-floor[m --run-matrix` (15 s warmup, 5 s sampling) and the same engine, Servo `0.9.0-e6a7c8e27`. All four runs miss every memory target.
+[35mFLOOR_PROOF.md[m[36m:[m[32m59[m[36m:[m   .\target\release\hala.exe [1;31mprove-floor[m --run-matrix --dry-run
+[35mFLOOR_PROOF.md[m[36m:[m[32m61[m[36m:[m   .\hala.exe [1;31mprove-floor[m --run-matrix --dry-run
+[35mFLOOR_PROOF.md[m[36m:[m[32m66[m[36m:[m7. Read `[1;31mfloor-proof[m.md` and `[1;31mfloor-proof[m.json` in `release\[1;31mfloor-proof[m\` (repo) or `[1;31mfloor-proof[m\` (zip).
+[35mFLOOR_PROOF.md[m[36m:[m[32m79[m[36m:[mOpen an issue with your `[1;31mfloor-proof[m.json`, your GPU model and driver version, and what you saw on screen. The tool removes user-profile paths and the computer name, but read the file before you share it. A `--heavy-url` address is saved as you typed it.
+[35mHalaBrowser/docs/PRODUCTION_RULES.md[m[36m:[m[32m5[m[36m:[m## 1. Performance Targets & [1;31mFloor-Proof[m Contract
+[35mMOONSHOTS.md[m[36m:[m[32m1[m[36m:[m# Delusional / [1;31mMoonshot[m Goals vs. Physical Stock Floor
+[35mMOONSHOTS.md[m[36m:[m[32m3[m[36m:[m**None of these [1;31mmoonshot[ms has been reached.** They are deliberately extreme targets. The "Verified floor" column holds only figures measured on one Windows PC with stock Servo `0.9.0`. Everything else says `UNMEASURED`.
+[35mMOONSHOTS.md[m[36m:[m[32m7[m[36m:[m| # | Dimension | [1;31mMoonshot[m | Verified floor | Reality / bottleneck |
+[35mMOONSHOTS.md[m[36m:[m[32m15[m[36m:[m| 7 | Ad and tracker domain leakage | **0 blocklist domains resolved** | `UNMEASURED` (run `hala fetch-hosts` first) | Needs a DNS or packet capture; `hala [1;31mprove-floor[m` does not measure it. Hosts rules cannot block ads served from a site's own domain. |
+[35mMOONSHOTS.md[m[36m:[m[32m26[m[36m:[mGoing much lower means changing the engine itself, for example starting fewer subsystems for an empty tab or loading media libraries only when needed. That is Rust fork work, listed in [[1;31mROADMAP[m.md]([1;31mROADMAP[m.md). Nobody has shown that a fork could reach 2 MiB.
+[35mMOONSHOTS.md[m[36m:[m[32m32[m[36m:[m| Cloned repo | `.\target\release\hala.exe [1;31mprove-floor[m --run-matrix` |
+[35mMOONSHOTS.md[m[36m:[m[32m33[m[36m:[m| Unzipped release | `.\hala.exe [1;31mprove-floor[m --run-matrix` |
+[35mMOONSHOTS.md[m[36m:[m[32m35[m[36m:[mThis covers rows 1, 2, 4 (proxy), 5 and 9. Add `--heavy-url "<address>"` for row 3. Results and method are in [[1;31mFLOOR_PROOF[m.md]([1;31mFLOOR_PROOF[m.md).
+[35mREADME.md[m[36m:[m[32m9[m[36m:[mMeasured on 23 December 2026 with Servo `0.9.0-e6a7c8e27`. Newer runs are in [[1;31mFLOOR_PROOF[m.md]([1;31mFLOOR_PROOF[m.md).
+[35mREADME.md[m[36m:[m[32m17[m[36m:[m- The 2 MB idle goal is a [1;31mmoonshot[m and is **not** met: the tuned result is about 41× over it.
+[35mREADME.md[m[36m:[m[32m24[m[36m:[mSee [[1;31mMOONSHOT[mS.md]([1;31mMOONSHOT[mS.md) for all goals, [[1;31mFLOOR_PROOF[m.md]([1;31mFLOOR_PROOF[m.md) for the evidence and [[1;31mROADMAP[m.md]([1;31mROADMAP[m.md) for what is left.
+[35mREADME.md[m[36m:[m[32m114[m[36m:[m.\target\release\hala.exe [1;31mprove-floor[m --run-matrix
+[35mREADME.md[m[36m:[m[32m116[m[36m:[m.\hala.exe [1;31mprove-floor[m --run-matrix
+[35mROADMAP.md[m[36m:[m[32m1[m[36m:[m# [1;31mRoadmap[m
+[35mROADMAP.md[m[36m:[m[32m7[m[36m:[m- [x] Run the full measurement matrix and fill in [[1;31mFLOOR_PROOF[m.md]([1;31mFLOOR_PROOF[m.md)
+[35mcrates/hala-core/src/package.rs[m[36m:[m[32m32[m[36m:[mconst DOCS: [&str; 5] = ["README.md", "[1;31mROADMAP[m.md", "[1;31mMOONSHOT[mS.md", "[1;31mFLOOR_PROOF[m.md", "THIRD_PARTY_NOTICES.md"];
+[35mcrates/hala-core/src/package.rs[m[36m:[m[32m33[m[36m:[mconst [1;31mMOONSHOT[m: u64 = 10 << 20;
+[35mcrates/hala-core/src/package.rs[m[36m:[m[32m72[m[36m:[m    ["runtime\\", "engine\\", "[1;31mfloor-proof[m\\"].iter().any(|folder| relative.starts_with(folder))
+[35mcrates/hala-core/src/package.rs[m[36m:[m[32m296[m[36m:[m    check(&hala, &["[1;31mprove-floor[m", "--dry-run"])?;
+[35mcrates/hala-core/src/package.rs[m[36m:[m[32m315[m[36m:[m        "[1;31mMoonshot[m 10.0 MiB: {}, gap {} B, {:.2}x",
+[35mcrates/hala-core/src/package.rs[m[36m:[m[32m316[m[36m:[m        if bytes <= [1;31mMOONSHOT[m { "PASS" } else { "FAIL" },
+[35mcrates/hala-core/src/package.rs[m[36m:[m[32m317[m[36m:[m        bytes as i64 - [1;31mMOONSHOT[m as i64,
+[35mcrates/hala-core/src/package.rs[m[36m:[m[32m318[m[36m:[m        bytes as f64 / [1;31mMOONSHOT[m as f64
+[35mcrates/hala-core/src/prove.rs[m[36m:[m[32m1[m[36m:[m//! `hala [1;31mprove-floor[m`: measures the memory, thread and CPU floor of HalaEngine.exe on this computer.
+[35mcrates/hala-core/src/prove.rs[m[36m:[m[32m20[m[36m:[mhala [1;31mprove-floor[m [--run-matrix] [--heavy-url <address>] [--dry-run]
+[35mcrates/hala-core/src/prove.rs[m[36m:[m[32m28[m[36m:[m  --out-dir <folder>     Where to write [1;31mfloor-proof[m.md and [1;31mfloor-proof[m.json.
+[35mcrates/hala-core/src/prove.rs[m[36m:[m[32m44[m[36m:[m    Target { name: "[1;31mMoonshot[m 2 MB", metric: "pWS", limit: 2_000_000 },
+[35mcrates/hala-core/src/prove.rs[m[36m:[m[32m45[m[36m:[m    Target { name: "[1;31mMoonshot[m 2 MiB", metric: "pWS", limit: 2_097_152 },
+[35mcrates/hala-core/src/prove.rs[m[36m:[m[32m492[m[36m:[m        None if layout.standalone => layout.base.join("[1;31mfloor-proof[m"),
+[35mcrates/hala-core/src/prove.rs[m[36m:[m[32m493[m[36m:[m        None => layout.base.join(r"release\[1;31mfloor-proof[m"),
+[35mcrates/hala-core/src/prove.rs[m[36m:[m[32m495[m[36m:[m    let (json_path, md_path) = (out.join("[1;31mfloor-proof[m.json"), out.join("[1;31mfloor-proof[m.md"));
+[35mcrates/hala/src/main.rs[m[36m:[m[32m13[m[36m:[m  hala [1;31mprove-floor[m [options]  Measure what the engine uses
+[35mcrates/hala/src/main.rs[m[36m:[m[32m26[m[36m:[m        Some("[1;31mprove-floor[m") => prove::run(&args[1..]),

@@ -6,7 +6,7 @@ HalaBrowser is a small Windows wrapper around stock **Servo `0.9.0`**. Using pla
 
 ## Honest limits
 
-Measured on 23 December 2026 with Servo `0.9.0-e6a7c8e27`. Newer runs live in [FLOOR_PROOF.md](https://www.google.com/search?q=FLOOR_PROOF.md).
+Measured on 23 December 2026 with Servo `0.9.0-e6a7c8e27`.
 
 | Workload | Private RAM (pWS) | Commit | Threads |
 | --- | --- | --- | --- |

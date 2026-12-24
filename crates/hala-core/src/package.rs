@@ -29,7 +29,7 @@ Builds the portable zip in release\\, including HalaBrowser.exe and hala.exe. Ne
   --dry-run                Lists what would be packed. Writes nothing.";
 
 const BINARIES: [&str; 2] = ["HalaBrowser.exe", "hala.exe"];
-const DOCS: [&str; 5] = ["README.md", "ROADMAP.md", "MOONSHOTS.md", "FLOOR_PROOF.md", "THIRD_PARTY_NOTICES.md"];
+const DOCS: [&str; 3] = ["README.md", "ROADMAP.md", "THIRD_PARTY_NOTICES.md"];
 const MOONSHOT: u64 = 10 << 20;
 const REPARSE_POINT: u32 = 0x400;
 

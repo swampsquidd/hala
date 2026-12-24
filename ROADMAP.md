@@ -4,7 +4,6 @@ HalaBrowser is **paused at `v0.1.0-alpha`**. This is where to pick it up.
 
 ## Check on stock Servo 0.9.0
 
-- [x] Run the full measurement matrix and fill in [FLOOR_PROOF.md](FLOOR_PROOF.md)
 - [x] Replace the C#, PowerShell, batch and Python code with Rust and TypeScript
 - [ ] Canva: test login and the editor (only the landing page has been seen to load)
 - [ ] Google Docs: test locally with the `compat` profile
